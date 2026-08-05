@@ -140,6 +140,10 @@ hard ones worth judging. Equal peak quality at 27–45% less compute — and sin
 agreeing prompts return after the proposer phase, adaptive also softens the
 average latency cost for mixed workloads.
 
+All numbers in this README are reproducible: the exact eval harnesses live in
+[`evals/`](evals/) with per-claim commands (they need a served endpoint and
+the HF `datasets` package; the library itself stays dependency-free).
+
 Scope note: agreement needs an extractable committed answer (`"The answer is
 (X)"`, `\boxed{...}`). For free-form prose the router cannot verify agreement
 and honestly falls back to always judging — correctness is never traded for

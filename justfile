@@ -12,7 +12,7 @@ lint:
 
 # Byte-compile every module (cheap syntax/import gate)
 check:
-    python3 -m py_compile fusion_gateway/*.py tests/*.py
+    python3 -m py_compile fusion_gateway/*.py tests/*.py evals/*.py
 
 # Lint, compile, test, smoke -- what CI runs
 e2e: lint check test self-test
