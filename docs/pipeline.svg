@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+
+  <!-- prompt -->
+  <rect x="310" y="8" width="100" height="34" rx="8" fill="#6e7781"/>
+  <text x="360" y="30" text-anchor="middle" font-size="14" fill="#ffffff">prompt</text>
+
+  <!-- dispatch annotation -->
+  <text x="712" y="22" text-anchor="end" font-size="12" fill="#8b949e">one n=N request — prefill once,</text>
+  <text x="712" y="38" text-anchor="end" font-size="12" fill="#8b949e">N parallel decode branches</text>
+
+  <!-- fan-out arrows -->
+  <line x1="360" y1="42" x2="152" y2="100" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="360" y1="42" x2="360" y2="100" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="360" y1="42" x2="568" y2="100" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- proposers -->
+  <rect x="80" y="104" width="140" height="38" rx="8" fill="#3b76d1"/>
+  <text x="150" y="128" text-anchor="middle" font-size="14" fill="#ffffff">proposer 1</text>
+  <rect x="290" y="104" width="140" height="38" rx="8" fill="#3b76d1"/>
+  <text x="360" y="128" text-anchor="middle" font-size="14" fill="#ffffff">proposer 2</text>
+  <text x="465" y="129" text-anchor="middle" font-size="16" fill="#8b949e">&#8230;</text>
+  <rect x="500" y="104" width="140" height="38" rx="8" fill="#3b76d1"/>
+  <text x="570" y="128" text-anchor="middle" font-size="14" fill="#ffffff">proposer N</text>
+
+  <!-- converge arrows -->
+  <line x1="150" y1="142" x2="258" y2="194" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="360" y1="142" x2="360" y2="194" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="570" y1="142" x2="462" y2="194" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- judge -->
+  <rect x="140" y="198" width="440" height="64" rx="8" fill="#8250df"/>
+  <text x="360" y="224" text-anchor="middle" font-size="14" fill="#ffffff"><tspan font-weight="bold">judge</tspan> — structured analysis &#8594; synthesis</text>
+  <text x="360" y="246" text-anchor="middle" font-size="11" fill="#ffffff" opacity="0.85">consensus &#183; contradictions &#183; coverage &#183; unique insights &#183; blind spots</text>
+
+  <!-- final answer -->
+  <line x1="360" y1="262" x2="360" y2="314" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="290" y="318" width="140" height="36" rx="8" fill="#1f883d"/>
+  <text x="360" y="341" text-anchor="middle" font-size="14" fill="#ffffff">final answer</text>
+</svg>

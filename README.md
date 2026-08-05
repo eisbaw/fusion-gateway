@@ -3,15 +3,7 @@
 An OpenAI-compatible gateway that **fuses N generations into one answer**.
 Zero dependencies (Python stdlib only), tested without a GPU.
 
-```
-prompt --> [ proposer_1 ... proposer_N ]   (one n=N request: prefill once,
-                        |                   N parallel decode branches)
-                 collect proposals
-                        |
-          judge: structured analysis -> synthesis
-                        |
-                  final answer
-```
+![Fusion pipeline: the prompt fans out to N parallel proposers via one n=N request (prefill once, N decode branches); a judge performs structured analysis over the proposals — consensus, contradictions, coverage, unique insights, blind spots — and synthesizes the final answer](docs/pipeline.svg)
 
 ## The core idea
 
