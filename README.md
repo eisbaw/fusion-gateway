@@ -59,11 +59,16 @@ wall times — so a degraded panel is visible, never silent.
 
 ## Why: a box with idle compute (DGX Spark)
 
-This was built for and measured on an NVIDIA DGX Spark (GB10): a single local
-box with 128 GB of unified memory and plenty of compute that sits idle while
-you read the last answer. **Self-fusion converts that idle compute into answer
-quality** — the same served model plays every role, so one resident model
-buys a panel. No second GPU, no API spend, nothing leaves the box.
+This was built for and measured on an NVIDIA DGX Spark (GB10). Single-stream
+LLM decoding on this box is **memory-bandwidth limited**: every token requires
+streaming the model weights through ~273 GB/s of LPDDR5X, and the compute
+units spend most of that time waiting. Batched decode streams share those
+weight reads, so running N proposer streams concurrently costs barely more
+wall time than running one — the bandwidth bill is already paid.
+**Fusion converts that nearly-free concurrency into eval points**: the same
+served model plays every role (one resident model buys a whole panel in the
+128 GB unified memory), the N proposers decode as one batch, and the measured
+result is better scores, on-device, with no API spend.
 
 Measured on the GB10 (Qwen3.6-35B-A3B NVFP4 self-fusion, n=100 questions,
 same fixed question set/seed across all modes):
